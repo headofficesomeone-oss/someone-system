@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="common-core-version" content="0.2.0"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<title>端末保存試験 | 訪問ケアぷーどる</title>
+<link rel="stylesheet" href="../core/v0.2.0/style.css"><script type="module" src="../core/v0.2.0/storage-test.js"></script>
+</head><body><header><div class="wrap"><div class="company">合同会社さむわん</div><strong>訪問ケアぷーどる</strong></div></header>
+<main class="wrap"><h1>端末保存試験</h1><p class="notice">試験専用です。実際の勤怠・行動記録ではありません。サーバーには送信しません。</p>
+<section><h2>端末の保存状態</h2><dl><dt>IndexedDB 書込・読込</dt><dd id="idb">確認中…</dd><dt>永続保存の許可</dt><dd id="persistent">確認中…</dd><dt>基盤バージョン</dt><dd>Ver.0.2.0</dd></dl><button id="persist" class="secondary" disabled>保存保持の許可を確認・申請</button><p class="muted">許可されても永久保存を保証するものではありません。</p></section>
+<section><h2>試験記録</h2><div class="status" id="storage-status" role="status" aria-live="polite">端末内の記録を確認しています…</div><p class="substatus" id="elapsed">保存時間：—</p>
+<div class="actions"><button id="start" disabled>開始（試験）</button><button id="end" disabled>終了（試験）</button></div>
+<label><input id="simulate" type="checkbox" disabled>通常保存の失敗を再現する</label><p class="muted">チェック時は応急保存を試します。既存記録は消さず、実際の障害も発生させません。</p>
+<button id="refresh" class="secondary" disabled>端末内の記録を再確認</button></section>
+<section><h2>端末内の記録</h2><p id="count" role="status">読込中…</p><div class="history" id="history-box"><ul id="history"></ul></div><p class="muted">新しい記録が上に表示されます。ページを閉じても、ブラウザが保存を保持している限り復元できます。</p></section>
+<a href="../">共通基盤・開発診断へ戻る</a><noscript><p>JavaScript を有効にしてください。</p></noscript><footer>COMMON_CORE C12-2 / Ver.0.2.0</footer></main></body></html>
