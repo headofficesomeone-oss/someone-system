@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>複数端末・重複・権限試験 | 訪問ケアぷーどる</title>
-<link rel="stylesheet" href="../core/v0.9.7/style.css">
-<script defer src="../../payroll/staff/register/register-config.js"></script><script defer src="../core/v0.9.7/device-page.js"></script><script type="module" src="../core/v0.9.7/diagnostics.mjs"></script>
+<link rel="stylesheet" href="../core/v0.9.7.1/style.css">
+<script defer src="../../payroll/staff/register/register-config.js"></script><script defer src="../core/v0.9.7.1/device-page.js"></script><script type="module" src="../core/v0.9.7.1/diagnostics.mjs"></script>
 </head>
 <body>
 <header><div>合同会社さむわん<br><strong>訪問ケアぷーどる</strong></div></header>
@@ -18,9 +18,9 @@
 <label>対象業務<select id="app"><option value="ACTION">行動記録</option><option value="KINTAI">勤怠打刻</option></select></label>
 <label>記録種類<select id="kind"></select></label>
 <label>記録日時（日本時間）<input id="at" type="datetime-local" step="1"></label>
-<p class="muted">初期値は昨日の同時刻です。2台で試すときは同じ日時・種類を指定します。記録はこのブラウザー内に保存し、送信時に最新の権限を照合します。</p>
+<p class="muted">初期値は昨日の同時刻です。端末保存のたびに次の日時を1分進めます（現在時刻が上限）。2台で試すときは同じ日時・種類を指定します。記録はこのブラウザー内に保存し、送信時に最新の権限を照合します。</p>
 <button id="save" disabled>端末内に保存</button><p id="message" role="status" aria-live="polite"></p></section>
-<section><h2>端末内の試験記録</h2><p id="count"></p><p class="muted">記録ごとに仮保存・再送、本保存を行えます。本保存は前日以前です。拒否や通信エラー時は消去しません。</p><p id="syncStatus" role="status" aria-live="polite"></p><div id="records"></div><p id="reviewStatus" role="status" aria-live="polite"></p></section>
+<section><h2>端末内の試験記録</h2><p id="count"></p><p class="muted">記録ごとに仮保存・再送、本保存を行えます。本保存は前日以前です。拒否や通信エラー時は消去しません。</p><p id="syncStatus" role="status" aria-live="polite"></p><div id="records"></div><p id="reviewStatus" role="status" aria-live="polite"></p><details><summary id="archiveSummary">照合済み重複試験記録（端末内の履歴）</summary><div id="archives"></div></details></section>
 <section><h2>端末間の照合・統合（試験）</h2>
 <p class="muted">別端末で仮アップロードしてから、主端末で照合してください。前日以前の重複疑いのない記録を選択して確定できます。以前のC7試験記録も表示されるため、今回作成した日時・記録ID（先頭8文字）を確認して操作してください。</p>
 <label>業務<select id="mergeApp"><option value="ACTION">行動記録</option><option value="KINTAI">勤怠打刻</option></select></label>
@@ -33,5 +33,5 @@
 <div id="pairRecords"></div>
 <p class="muted">確定済みの記録は除外できません。同一時刻の記録は両方を有効にできません。追加端末のローカル記録は、その端末で本保存または重複除外の応答を確認するまで残ります。</p></section><section><h2>1台でできる自動模擬試験</h2><p class="muted">架空の主端末・追加端末を模擬し、判定を確認します。実際の認証・データ送信は行いません。</p><button id="diagnose">自動試験を実行</button><p id="diagSummary" role="status"></p><div id="diagResults"></div></section>
 <p><a href="../offline-test/">C13-6 オフライン・記録復元試験</a></p>
-<footer>COMMON_CORE C13-7 / Ver.0.9.7</footer>
+<footer>COMMON_CORE C13-7 / Ver.0.9.7.1</footer>
 </main></body></html>
