@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>行動・自動処理接続試験</title><link rel="stylesheet" href="../core/v0.9.5/style.css"><script defer src="../../payroll/staff/register/register-config.js"></script><script type="module" src="../core/v0.9.5/event-page.mjs"></script></head><body>
+<header><div class="wrap"><small>合同会社さむわん</small><strong>訪問ケアぷーどる</strong></div></header>
+<main class="wrap"><h1>行動・自動処理接続試験</h1><p class="notice">開発試験専用。架空の勤務・予定・試験時刻を使用します。実際の勤怠やLINE通知には反映しません。</p>
+<section><div class="section-head"><h2 id="state">準備中</h2><span class="small-badge" id="actor">—</span></div><div id="clock" class="clock">—</div><div class="muted" id="network">—</div><p id="status" class="status" role="status" aria-live="polite">端末内の記録を確認しています…</p>
+<div id="confirm" class="attention" hidden><strong>業務継続の確認時刻です</strong><p>支援を継続している場合はOKを押してください。支援終了・延長もできます。</p><button id="ok">OK</button></div>
+<div id="supportInfo" hidden><dl><dt>支援終了予定</dt><dd id="endAt">—</dd><dt>確認メッセージ予定</dt><dd id="promptAt">—</dd><dt>次の自動GPS試験</dt><dd id="gpsAt">—</dd></dl></div>
+<div id="durationBox" class="duration"><label id="durationLabel">支援予定時間<select id="duration"><option value="60">1時間</option><option value="120">2時間</option><option value="180">3時間</option><option value="240" selected>4時間</option><option value="360">6時間</option><option value="480">8時間</option></select></label></div>
+<div id="extendBox" hidden><label>延長時間<select id="extension"><option value="30">30分</option><option value="60" selected>1時間</option><option value="120">2時間</option></select></label></div>
+<div id="actions" class="button-grid"></div>
+<button id="advance" class="secondary" disabled>試験時刻を1時間進める</button><p class="muted">試験時刻のみ進みます。認証期限や実端末の時刻は変わりません。</p>
+<label class="check"><input id="realGps" type="checkbox"> 実際のGPS取得も試す（座標は保存・送信しません）</label>
+</section>
+<section><h2>自動処理・保存状況</h2><dl><dt>今回の勤務記録</dt><dd id="records">—</dd><dt>保存待ち</dt><dd id="pending">—</dd><dt>予定情報</dt><dd id="shift">—</dd><dt>通信</dt><dd id="sync">—</dd></dl><button id="retry" class="secondary" disabled>保留処理を再確認・送信</button><p class="muted">画面を開くだけではGASに通信しません。行動の更新契機と手動再確認、通信復帰時の保留処理だけを実行します。</p></section>
+<section><h2>端末内の試験予定</h2><div id="shiftRows"></div></section>
+<section><h2>行動履歴（最新順）</h2><div id="events"></div></section>
+<section><h2>自動処理履歴（最新順）</h2><div id="history"></div></section>
+<section><h2>認証・接続設定</h2><a href="../../payroll/staff/session-test/?v=101">自動認証試験を開く</a><p><a href="../auth-connect-test/">権限照合試験</a>　<a href="../master-test/">予定情報更新試験</a></p><details><summary>接続設定（通常は不要）</summary><label>COMMON_CORE_TEST_GAS の /exec URL<input id="endpoint" type="url" autocomplete="off" spellcheck="false"></label><button id="config" class="secondary">接続先を保存</button></details></section>
+<footer>COMMON_CORE C13-5 / Ver.0.9.5</footer></main></body></html>
